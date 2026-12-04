@@ -3,15 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trace — requirements, risks and tests in one matrix</title>
-<meta name="description" content="Free browser-only traceability matrix: link user needs, requirements, risks and tests, and see every gap at a glance. No account, no server, export to CSV and JSON.">
-<meta property="og:title" content="Trace — a traceability matrix that lives in your browser">
-<meta property="og:description" content="User needs → requirements → risks → tests. See coverage gaps instantly. Free, open source, nothing uploaded.">
+<title>Free Traceability Matrix Tool: Requirements, Risks and Tests | Trace</title>
+<meta name="description" content="Free requirements traceability matrix in your browser. Link user needs, requirements, risks and tests, see coverage gaps instantly, export to Excel (CSV) and JSON. No sign-up, nothing uploaded.">
+<link rel="canonical" href="https://harishindl.github.io/trace-matrix/">
+<meta name="author" content="Harish Thotli">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2712%27%20fill=%27%231d4ed8%27/%3E%3Ctext%20x=%2732%27%20y=%2744%27%20font-family=%27Georgia,serif%27%20font-size=%2738%27%20font-weight=%27700%27%20fill=%27white%27%20text-anchor=%27middle%27%3ET%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Harish Thotli – open-source tools">
+<meta property="og:title" content="Trace">
+<meta property="og:description" content="User needs → requirements → risks → tests. A free traceability matrix that shows every coverage gap. Runs in your browser.">
+<meta property="og:url" content="https://harishindl.github.io/trace-matrix/">
+<meta property="og:image" content="https://harishindl.github.io/trace-matrix/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Trace">
+<meta name="twitter:description" content="User needs → requirements → risks → tests. A free traceability matrix that shows every coverage gap. Runs in your browser.">
+<meta name="twitter:image" content="https://harishindl.github.io/trace-matrix/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "Trace", "url": "https://harishindl.github.io/trace-matrix/", "description": "Free requirements traceability matrix in your browser. Link user needs, requirements, risks and tests, see coverage gaps instantly, export to Excel (CSV) and JSON. No sign-up, nothing uploaded.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "license": "https://opensource.org/licenses/MIT", "codeRepository": "https://github.com/harishindl/trace-matrix", "author": {"@type": "Person", "name": "Harish Thotli", "url": "https://harishindl.github.io/", "sameAs": ["https://github.com/harishindl", "https://www.linkedin.com/in/harishthotli"]}, "image": "https://harishindl.github.io/trace-matrix/og.png", "dateModified": "2026-12-04"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a requirements traceability matrix?", "acceptedAnswer": {"@type": "Answer", "text": "A traceability matrix shows how each requirement connects to where it came from (a user need, a regulation or a standard) and to how it is checked (tests, reviews, analyses). It answers two questions quickly: is everything we promised verified, and is every test there for a reason?"}}, {"@type": "Question", "name": "Do medical device teams need traceability?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Design controls under ISO 13485 and the MDR technical documentation expect that design inputs are verified and validated, and IEC 62304 expects traceability between requirements, software, tests and risk control measures. Auditors and notified bodies routinely ask to see it."}}, {"@type": "Question", "name": "How do risks fit into the matrix?", "acceptedAnswer": {"@type": "Answer", "text": "Each risk lists the requirements that act as its controls. Trace then shows which risks have no control at all, and which controls are not yet verified by passing tests, the two gaps an ISO 14971 review looks for first."}}, {"@type": "Question", "name": "Can I use the results in Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Export the matrix as CSV and open it in Excel, or export the full project as JSON to back it up, share it with a colleague and import it again."}}, {"@type": "Question", "name": "Is my data uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Trace runs entirely in your browser and stores the project in local storage on your device. There is no server, account or tracking."}}, {"@type": "Question", "name": "Can Trace replace an ALM system such as Polarion, Jama or codebeamer?", "acceptedAnswer": {"@type": "Answer", "text": "For a small team, an early-stage project or a review it can be enough. It has no access control, electronic signatures or audit trail, so if records must live in a validated system, use Trace for planning and gap analysis and keep the formal records in your ALM."}}]}]}</script>
 <style>
 :root{
   --paper:#f6f5f0; --card:#fff; --ink:#17171b; --muted:#5e5e68; --faint:#8a8a93;
   --rule:#dad7cd; --rule-strong:#bdb9ad; --hover:#efede6;
-  --accent:#2c4a7a; --accent-soft:#e4e9f2;
+  --accent:#1d4ed8; --accent-soft:#e3eafc;
   --pass:#1d6b3a; --pass-soft:#dcebe0; --fail:#a3261f; --fail-soft:#f4dfdc; --open:#8a6d1c; --open-soft:#f2ead3;
   --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Charter,Georgia,serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -111,11 +127,49 @@ footer{border-top:1px solid var(--rule);padding:26px 0 46px;color:var(--muted);f
 .toast.on{opacity:1}
 [hidden]{display:none!important}
 @media print{nav.tabs,.toolbar,.rowadd,.proj button,footer,td.act{display:none!important} body{background:#fff} .mx{max-height:none}}
+
+.faq-sec{border-top:1px solid var(--rule);padding:40px 0 10px}
+.faq-sec h2{font:600 28px/1.15 var(--serif);margin:0 0 18px;letter-spacing:-.01em}
+.faq-sec details{border-top:1px solid var(--rule);padding:0}
+.faq-sec details:last-of-type{border-bottom:1px solid var(--rule)}
+.faq-sec summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font:600 17px/1.35 var(--serif);position:relative}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:"+";position:absolute;right:4px;top:13px;font:400 22px var(--sans);color:var(--muted)}
+.faq-sec details[open] summary::after{content:"–"}
+.faq-sec details p{margin:0 0 18px;color:var(--muted);max-width:76ch}
+.star-cta{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+:root{--hero:#1d4ed8;--accent-solid:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--hero:#1a3fae}}
+
+/* ---- vivid hero ---- */
+header.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden;border:0}
+header.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.24) .8px,transparent 1.3px);background-size:14px 14px;-webkit-mask-image:linear-gradient(100deg,transparent 35%,#000 90%);mask-image:linear-gradient(100deg,transparent 35%,#000 90%);pointer-events:none}
+header.hero::after{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);box-shadow:0 0 0 60px rgba(255,255,255,.04),0 0 0 120px rgba(255,255,255,.03);pointer-events:none}
+header.hero .wrap{position:relative;z-index:1}
+header.hero .kicker{color:rgba(255,255,255,.78)}
+header.hero h1{color:#fff}
+header.hero .lede{color:rgba(255,255,255,.88)}
+header.hero .meta{color:rgba(255,255,255,.66)} header.hero .meta b{color:#fff}
+header.hero input{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.4)!important;color:#fff!important}
+header.hero input::placeholder{color:rgba(255,255,255,.6)}
+button.primary{background:var(--accent-solid);border-color:var(--accent-solid);color:#fff}
+button.primary:hover{filter:brightness(1.08);border-color:var(--accent-solid)}
+nav.tabs button[aria-selected=true]{border-bottom:3px solid var(--accent-solid);color:var(--ink)}
+.faq-sec summary::after{color:var(--accent-solid)}
+.faq-sec h2::before,section.out h2::before{content:"";display:block;width:36px;height:4px;background:var(--accent-solid);margin-bottom:14px;border-radius:2px}
+header.hero{padding:44px 0 40px}
+header.top{padding:18px 0 0}
+.stat,.card,.gap{border-top:3px solid var(--accent-solid)}
+.stats .stat{border-top:0}
+.stats{border-top:4px solid var(--accent-solid)}
+.stat .v{color:var(--accent-solid)}
+.big{color:var(--accent-solid)}
+.id:hover{background:color-mix(in srgb,var(--accent-solid) 14%,transparent);color:var(--accent-solid)}
+@media print{header.hero{display:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
+<header class="hero"><div class="wrap">
   <div class="kicker">Traceability · Design controls</div>
   <div class="titlerow">
     <div>
@@ -126,6 +180,9 @@ footer{border-top:1px solid var(--rule);padding:26px 0 46px;color:var(--muted);f
       <input id="pname" aria-label="Project name" placeholder="Project name">
     </div>
   </div>
+</div></header>
+<div class="wrap">
+<header class="top">
   <div class="toolbar">
     <button id="exp-json">Export JSON</button>
     <label class="btn" for="imp">Import JSON</label><input type="file" id="imp" accept=".json,application/json" hidden>
@@ -138,9 +195,11 @@ footer{border-top:1px solid var(--rule);padding:26px 0 46px;color:var(--muted);f
   <nav class="tabs" role="tablist" id="tabs"></nav>
 </header>
 <main id="view"></main>
+<section class="faq-sec" id="faq"><h2>Questions</h2><details><summary>What is a requirements traceability matrix?</summary><p>A traceability matrix shows how each requirement connects to where it came from (a user need, a regulation or a standard) and to how it is checked (tests, reviews, analyses). It answers two questions quickly: is everything we promised verified, and is every test there for a reason?</p></details><details><summary>Do medical device teams need traceability?</summary><p>Yes. Design controls under ISO 13485 and the MDR technical documentation expect that design inputs are verified and validated, and IEC 62304 expects traceability between requirements, software, tests and risk control measures. Auditors and notified bodies routinely ask to see it.</p></details><details><summary>How do risks fit into the matrix?</summary><p>Each risk lists the requirements that act as its controls. Trace then shows which risks have no control at all, and which controls are not yet verified by passing tests, the two gaps an ISO 14971 review looks for first.</p></details><details><summary>Can I use the results in Excel?</summary><p>Yes. Export the matrix as CSV and open it in Excel, or export the full project as JSON to back it up, share it with a colleague and import it again.</p></details><details><summary>Is my data uploaded anywhere?</summary><p>No. Trace runs entirely in your browser and stores the project in local storage on your device. There is no server, account or tracking.</p></details><details><summary>Can Trace replace an ALM system such as Polarion, Jama or codebeamer?</summary><p>For a small team, an early-stage project or a review it can be enough. It has no access control, electronic signatures or audit trail, so if records must live in a validated system, use Trace for planning and gap analysis and keep the formal records in your ALM.</p></details></section>
 <footer>
   <p>Everything is saved in your browser's local storage on this device. Nothing leaves your computer. Export JSON regularly as a backup or to share with your team.</p>
-  <p>Built by <a href="https://www.linkedin.com/in/harishthotli">Harish Thotli</a> · <a href="https://github.com/harishindl/trace-matrix">Source on GitHub</a> · MIT licence. The ID patterns follow common practice for ISO 14971 risk files and IEC 62304 software requirements, but this is a working tool, not a validated QMS system.</p>
+  <p>Built by <a href="https://www.linkedin.com/in/harishthotli">Harish Thotli</a> · <a href="https://github.com/harishindl/trace-matrix">Source on GitHub</a> · <a class="star-cta" href="https://github.com/harishindl/trace-matrix">★ Star it on GitHub</a> if it saved you time — it helps others find it. · MIT licence. The ID patterns follow common practice for ISO 14971 risk files and IEC 62304 software requirements, but this is a working tool, not a validated QMS system.</p>
+<p class="more-tools">More free tools: <a href="https://harishindl.github.io/medtech-ai-act-navigator/">MedTech AI Act Navigator</a> · <a href="https://harishindl.github.io/ai-register/">AI Register</a> · <a href="https://harishindl.github.io/ai-use-case-canvas/">AI Use Case Canvas</a> · <a href="https://harishindl.github.io/pm-pocket-kit/">PM Pocket Kit</a> · <a href="https://harishindl.github.io/">All tools</a></p>
 </footer>
 </div>
 <div class="toast" id="toast"></div>
