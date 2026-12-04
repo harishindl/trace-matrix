@@ -1,0 +1,29 @@
+# Trace
+
+**Live tool: https://harishindl.github.io/trace-matrix/**
+
+A traceability matrix that runs in your browser. Link user needs to requirements, requirements to risks and tests, and see at a glance what is not covered yet.
+
+Made for small teams in regulated engineering (medical devices, automotive, machinery) who need design-control traceability before they need, or can afford, a full ALM system.
+
+## Features
+
+- **Overview** with verification and coverage figures, and eight gap checks: untested requirements, failing tests, uncontrolled risks, risk controls not yet verified, needs without requirements, requirements without a need, tests that verify nothing, and broken links.
+- **Editable tables** for user needs, requirements, risks (severity × probability) and tests. Renaming an ID updates every reference to it.
+- **Matrix view**: requirements grouped by user need against tests, colour-coded by result. Click a cell to link or unlink.
+- **Export** to JSON (full project, re-importable) and CSV (matrix for Excel), or print.
+- An example project (a wearable ECG patch) to try it out. Delete and load actions can be undone.
+
+## Privacy
+
+No account, no server, no tracking. The project is stored in your browser's local storage. Export JSON to back it up or share it.
+
+## Not a validated system
+
+Trace is a working tool for planning and reviews. If you use it for records in a certified QMS, validate it for your intended use as your procedures require.
+
+## Author
+
+Harish Thotli. [LinkedIn](https://www.linkedin.com/in/harishthotli)
+
+MIT licence.
