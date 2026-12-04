@@ -11,7 +11,7 @@ Made for small teams in regulated engineering (medical devices, automotive, mach
 - **Overview** with verification and coverage figures, and eight gap checks: untested requirements, failing tests, uncontrolled risks, risk controls not yet verified, needs without requirements, requirements without a need, tests that verify nothing, and broken links.
 - **Editable tables** for user needs, requirements, risks (severity × probability) and tests. Renaming an ID updates every reference to it.
 - **Matrix view**: requirements grouped by user need against tests, colour-coded by result. Click a cell to link or unlink.
-- **Export** to JSON (full project, re-importable) and CSV (matrix for Excel), or print.
+- **Export to Excel** (.xlsx with requirements, matrix, user needs, risks and tests on separate sheets), JSON (full project, re-importable) and CSV, or print.
 - An example project (a wearable ECG patch) to try it out. Delete and load actions can be undone.
 
 ## Privacy
