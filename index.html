@@ -166,6 +166,14 @@ header.top{padding:18px 0 0}
 .big{color:var(--accent-solid)}
 .id:hover{background:color-mix(in srgb,var(--accent-solid) 14%,transparent);color:var(--accent-solid)}
 @media print{header.hero{display:none!important}}
+
+.lkwrap{display:flex;align-items:stretch}
+.lkwrap input{flex:1}
+select.lk{appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;width:30px;font-size:18px!important;border:0;border-left:1px solid var(--rule);background:transparent;color:var(--accent-solid);font:600 14px var(--sans);cursor:pointer;padding:0 4px}
+#hazlib,#tpl{font:500 13px var(--sans);padding:8px 10px;border-radius:5px;border:1px solid var(--rule-strong);background:var(--card);color:var(--ink);max-width:340px}
+.pastebox{margin-top:12px;padding:14px;border:1px solid var(--rule);border-left:4px solid var(--accent-solid);border-radius:8px;background:var(--card)}
+.pastebox textarea{width:100%;font:13px var(--mono);padding:10px;border:1px solid var(--rule-strong);border-radius:5px;background:var(--paper);color:var(--ink);margin:6px 0 10px}
+.rowadd{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -190,7 +198,7 @@ header.top{padding:18px 0 0}
     <button id="exp-csv">Export matrix CSV</button>
     <button id="print">Print</button>
     <span style="flex:1"></span>
-    <button id="sample">Load example</button>
+    <select id="tpl" aria-label="Start from a template"><option value="">Start from a template…</option></select>
     <button id="blank">New project</button>
   </div>
   <nav class="tabs" role="tablist" id="tabs"></nav>
@@ -277,6 +285,35 @@ const SAMPLE={name:"Wearable ECG patch — app v2.1",
   {id:"VT-05",text:"Biocompatibility report review",verifies:"SR-04",status:"pass"},
   {id:"VT-06",text:"Regression suite for dashboard filters",verifies:"SR-09",status:"pass"}]};
 const BLANK={name:"Untitled project",needs:[],reqs:[],risks:[],tests:[]};
+const T=(needs,reqs,risks,tests,name)=>({name,needs:needs.map(([id,text])=>({id,text})),reqs:reqs.map(([id,parent,text,type])=>({id,parent,text,type})),risks:risks.map(([id,hazard,sev,prob,controls])=>({id,hazard,sev,prob,controls})),tests:tests.map(([id,text,verifies,status])=>({id,text,verifies,status}))});
+const TEMPLATES={
+ ecg:{label:"Wearable ECG patch app (software, IEC 62304)",data:null},
+ pump:{label:"Infusion pump (MDR class IIb)",data:T(
+  [["UN-01","Nurses deliver the prescribed drug volume accurately."],["UN-02","Patients are protected from free flow and air embolism."],["UN-03","Staff are alerted to occlusion and end of infusion."]],
+  [["SR-01","UN-01","Flow-rate accuracy ±5 % from 1 to 999 ml/h.","System"],["SR-02","UN-01","Drug library with hard dose limits blocks out-of-range programming.","Software"],["SR-03","UN-02","Anti-free-flow clamp engages whenever the door opens.","Hardware"],["SR-04","UN-02","Air-in-line detector stops pumping for bubbles ≥50 µl.","Hardware"],["SR-05","UN-03","Occlusion alarm within 60 s at 1 ml/h.","Software"],["SR-06","UN-03","Alarm priorities and sound levels per IEC 60601-1-8.","Usability"],["SR-07","","Battery runtime ≥4 h at 25 ml/h.","System"]],
+  [["RK-01","Programming error → over-infusion, overdose",5,3,"SR-02"],["RK-02","Free flow when the set is removed → overdose",5,2,"SR-03"],["RK-03","Air in line → air embolism",5,2,"SR-04"],["RK-04","Undetected occlusion → therapy interruption",4,3,"SR-05, SR-06"],["RK-05","Alarm not heard in a noisy ward → delayed response",4,3,"SR-06"]],
+  [["VT-01","Flow accuracy test per IEC 60601-2-24","SR-01","pass"],["VT-02","Drug library limit test, 120 cases","SR-02","pass"],["VT-03","Free-flow test with door opened","SR-03","pass"],["VT-04","Air bubble detection at 30, 50 and 100 µl","SR-04","fail"],["VT-05","Occlusion time-to-alarm test","SR-05","open"],["VT-06","Summative usability evaluation of alarms","SR-06","open"]],"Infusion pump — volumetric, v3")},
+ ivd:{label:"Rapid troponin test (IVDR class C)",data:T(
+  [["UN-01","Emergency physicians can rule out myocardial infarction quickly."],["UN-02","Lab staff can run the test without specialist training."]],
+  [["SR-01","UN-01","Limit of detection ≤5 ng/L.","System"],["SR-02","UN-01","Result available within 15 minutes.","System"],["SR-03","UN-01","Clinical sensitivity ≥95 % at the 99th-percentile cut-off.","System"],["SR-04","UN-01","Haemolysis interference below 10 %.","System"],["SR-05","UN-02","Instructions for use with step-by-step pictograms.","Labelling"],["SR-06","","Reagents stable for 12 months at 2–8 °C.","System"]],
+  [["RK-01","False negative → missed myocardial infarction",5,2,"SR-01, SR-03"],["RK-02","Haemolysed sample → wrong result",4,3,"SR-04"],["RK-03","Use error when applying the sample → invalid result",3,3,"SR-05"],["RK-04","Degraded reagent → wrong result",4,2,"SR-06"]],
+  [["VT-01","LoB/LoD study per CLSI EP17","SR-01","pass"],["VT-02","Time-to-result measurement","SR-02","pass"],["VT-03","Clinical performance study","SR-03","open"],["VT-04","Interference study per CLSI EP07","SR-04","pass"],["VT-05","Usability study with lab staff","SR-05","open"],["VT-06","Real-time stability study","SR-06","open"]],"Troponin rapid test — IVDR")},
+ eps:{label:"Electric power steering ECU (ISO 26262)",data:T(
+  [["UN-01","The driver gets steering assistance at all speeds."],["UN-02","The steering never assists in the wrong direction."]],
+  [["SR-01","UN-01","Assist torque follows the vehicle-speed map.","Software"],["SR-02","UN-02","Torque-sensor faults detected within 10 ms; assist ramps down (ASIL D).","Software"],["SR-03","UN-02","Safe state is no assist with the warning lamp on.","System"],["SR-04","UN-01","CAN message timeout detected within 50 ms.","Software"],["SR-05","","Diagnostic trouble codes stored for every fault.","Software"]],
+  [["RK-01","Unintended self-steering → collision",5,2,"SR-02, SR-03"],["RK-02","Loss of assist at speed → loss of control",3,3,"SR-03, SR-04"],["RK-03","Torque-sensor drift → wrong assist direction",4,3,"SR-02"]],
+  [["VT-01","HIL test of the assist map","SR-01","pass"],["VT-02","Fault injection on the torque sensor","SR-02","pass"],["VT-03","Safe-state transition test","SR-03","pass"],["VT-04","CAN timeout test","SR-04","fail"],["VT-05","DTC storage test","SR-05","open"]],"EPS ECU — gen 2")},
+ blank:{label:"Empty project",data:null}};
+const HAZARDS={
+ "Energy":[["Electrical shock from accessible parts",5,2],["Excessive temperature of applied parts → burn",3,2],["Moving parts → pinching or crushing",3,2],["Unintended radiation exposure",5,1]],
+ "Biological and chemical":[["Patient-contacting material not biocompatible → irritation",3,2],["Inadequate reprocessing → infection",4,2],["Residues of cleaning agents → toxic reaction",2,2]],
+ "Function and performance":[["Incorrect output or measurement → wrong treatment",4,3],["Delayed output or alarm → delayed treatment",4,3],["Loss of function during use → interrupted therapy",4,2],["Incorrect dose or energy delivered → overdose or underdose",5,2]],
+ "Information and software":[["Incorrect information displayed → wrong decision",4,3],["Missing or unheard alarm → no response",4,3],["Data corruption or loss → wrong record",3,2],["Unauthorised access to patient data → privacy breach",3,3],["Cyber attack alters device function",5,2]],
+ "Use error":[["Wrong value entered by the user",4,3],["Displayed result misinterpreted",4,3],["Step in the procedure skipped",3,3],["Use outside the intended population",3,2]],
+ "Environment":[["Electromagnetic interference → malfunction",4,2],["Power failure or battery depletion → loss of function",3,3],["Damage during transport or storage",2,2]],
+ "AI and machine learning":[["Bias in training data → worse performance for a subgroup",4,3],["Data drift after deployment → degraded accuracy",3,3],["Automation bias: user over-relies on the output",4,3]]};
+let PASTE=false;
+
 
 let P; try{P=JSON.parse(localStorage.getItem(KEY));}catch(e){}
 if(!P||!Array.isArray(P.reqs))P=structuredClone(SAMPLE);
@@ -366,11 +403,12 @@ function editor(kind){
       if(kindc==="num"){h+=`<td style="width:110px"><input type="number" min="1" max="5" data-f="${f}" value="${esc(r[f])}"></td>`;continue;}
       if(wide){h+=`<td style="min-width:320px"><textarea rows="1" data-f="${f}">${esc(r[f])}</textarea></td>`;continue;}
       const bad=kindc==="links"&&!linkValid(kind,f,r[f]);
-      h+=`<td class="${kindc}"><input data-f="${f}" value="${esc(r[f])}" class="${bad?"bad":""}" ${bad?'title="Unknown ID"':""} spellcheck="false"></td>`;
+      if(kindc==="links"){const pool=f==="parent"?P.needs:P.reqs;h+=`<td class="links"><div class="lkwrap"><input data-f="${f}" value="${esc(r[f])}" class="${bad?"bad":""}" ${bad?'title="Unknown ID"':""} spellcheck="false"><select class="lk" data-lk="${f}" title="Pick an ID" aria-label="Pick an ID"><option value="">+</option>${pool.map(x=>`<option value="${esc(x.id)}">${esc(x.id)} · ${esc(String(x.text||"").slice(0,40))}</option>`).join("")}</select></div></td>`;continue;}
+      h+=`<td class="${kindc}"><input data-f="${f}" value="${esc(r[f])}" spellcheck="false"></td>`;
     }
     h+=`<td class="act"><button class="ghost" data-del="${i}" title="Delete row" aria-label="Delete ${esc(r.id)}">✕</button></td></tr>`;
   });
-  h+=`</tbody></table></div><div class="rowadd"><button class="primary" data-add="${kind}">Add ${{needs:"user need",reqs:"requirement",risks:"risk",tests:"test"}[kind]}</button><span class="help">${kind==="risks"?"Level = severity × probability. 12+ high, 6–11 medium.":"Separate several IDs with commas."} Changes save automatically.</span></div>`;
+  h+=`</tbody></table></div><div class="rowadd"><button class="primary" data-add="${kind}">Add ${{needs:"user need",reqs:"requirement",risks:"risk",tests:"test"}[kind]}</button>${kind==="risks"?`<select id="hazlib" aria-label="Add from hazard library"><option value="">Add from hazard library (ISO 14971 Annex C)…</option>${Object.entries(HAZARDS).map(([g,l])=>`<optgroup label="${esc(g)}">${l.map((h,i)=>`<option value="${esc(g)}|${i}">${esc(h[0])}</option>`).join("")}</optgroup>`).join("")}</select>`:""}<button data-paste-toggle>Paste from Excel</button><span class="help">${kind==="risks"?"Level = severity × probability. 12+ high, 6–11 medium.":"Separate several IDs with commas."} Changes save automatically.</span></div>${PASTE?`<div class="pastebox"><p class="help" style="margin:0 0 6px">Copy rows from Excel and paste below. Columns: <b>${DEF[kind].cols.filter(c=>c[2]!=="rpn").map(c=>c[1]).join(", ")}</b>. An empty ID gets the next free number; a header row is skipped.</p><textarea id="pastearea" rows="5"></textarea><button class="primary" data-paste-go="${kind}">Import rows</button></div>`:""}`;
   return h;
 }
 function nextId(kind){const p=DEF[kind].prefix;let n=1;const s=new Set(P[kind].map(r=>r.id));while(s.has(p+String(n).padStart(2,"0")))n++;return p+String(n).padStart(2,"0");}
@@ -419,8 +457,14 @@ $("#view").addEventListener("input",e=>{
   if(el.tagName==="TEXTAREA")autosize(el);
   save();
 });
-$("#view").addEventListener("change",e=>{const el=e.target; if(el.dataset.f==="status"||el.dataset.f==="sev"||el.dataset.f==="prob"||el.classList.contains("bad")||el.closest("td.links")){const y=scrollY;render();scrollTo(0,y);}});
+$("#view").addEventListener("change",e=>{const el=e.target;
+  if(el.dataset.lk){const tr=el.closest("tr[data-i]");const row=P[TAB][+tr.dataset.i];const f=el.dataset.lk;if(el.value){if(f==="parent")row[f]=el.value;else{const s2=split(row[f]);if(!s2.includes(el.value))s2.push(el.value);row[f]=s2.join(", ");}save();const y=scrollY;render();scrollTo(0,y);}return;}
+  if(el.id==="hazlib"&&el.value){const [g,i]=el.value.split("|");const h=HAZARDS[g][+i];P.risks.push({id:nextId("risks"),hazard:h[0],sev:h[1],prob:h[2],controls:""});save();render();toast("Hazard added. Link the requirements that control it.");return;} if(el.dataset.f==="status"||el.dataset.f==="sev"||el.dataset.f==="prob"||el.classList.contains("bad")||el.closest("td.links")){const y=scrollY;render();scrollTo(0,y);}});
 $("#view").addEventListener("click",e=>{
+  if(e.target.closest("[data-paste-toggle]")){PASTE=!PASTE;render();if(PASTE)$("#pastearea")?.focus();return;}
+  const pg=e.target.closest("[data-paste-go]");if(pg){const k=pg.dataset.pasteGo;const cols=DEF[k].cols.filter(c=>c[2]!=="rpn").map(c=>c[0]);let n=0;
+    ($("#pastearea").value||"").split(/\r?\n/).map(l=>l.split("\t")).filter(r=>r.some(c=>c.trim())).forEach((r,ri)=>{if(ri===0&&/^(id|nr|no\.?)$/i.test((r[0]||"").trim()))return;const o={};cols.forEach((c,ci)=>{let v=(r[ci]||"").trim();if(c==="sev"||c==="prob")v=Math.max(1,Math.min(5,+v||3));if(c==="status")v=/pass|bestanden|ok/i.test(v)?"pass":/fail|fehl/i.test(v)?"fail":"open";o[c]=v;});if(!o.id)o.id=nextId(k);P[k].push(o);n++;});
+    PASTE=false;save();render();toast(`${n} rows imported.`);return;}
   const go=e.target.closest("[data-go]"); if(go){TAB=go.dataset.go;render();flash(go.dataset.id);return;}
   const add=e.target.closest("[data-add]"); if(add){const k=add.dataset.add;const r={id:nextId(k)};if(k==="risks"){r.sev=3;r.prob=3;r.controls="";r.hazard="";}if(k==="tests"){r.status="open";r.verifies="";r.text="";}if(k==="reqs"){r.type="Software";r.parent="";r.text="";}if(k==="needs")r.text="";P[k].push(r);save();render();const last=[...document.querySelectorAll("tr[data-i]")].pop();last&&last.querySelector("textarea")?.focus();return;}
   const del=e.target.closest("[data-del]"); if(del){const i=+del.dataset.del;const r=P[TAB][i];if(confirmDel(r)){P[TAB].splice(i,1);save();render();}return;}
@@ -455,7 +499,9 @@ $("#exp-csv").onclick=()=>{
 };
 $("#imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!Array.isArray(d.reqs))throw 0;P={...BLANK,...d};save();TAB="overview";render();toast("Imported "+(P.name||f.name)+".");}catch(err){toast("That file is not a Trace export.");}e.target.value="";};
 $("#print").onclick=()=>window.print();
-$("#sample").onclick=()=>{const old=P;P=structuredClone(SAMPLE);save();TAB="overview";render();toast(`Example loaded. <button id="undo3" style="margin-left:10px;padding:4px 8px">Undo</button>`,5000);setTimeout(()=>{const u=$("#undo3");if(u)u.onclick=()=>{P=old;save();render();};},0);};
+TEMPLATES.ecg.data=SAMPLE; TEMPLATES.blank.data=BLANK;
+$("#tpl").innerHTML+=Object.entries(TEMPLATES).filter(([k])=>k!=="blank").map(([k,t])=>`<option value="${k}">${esc(t.label)}</option>`).join("");
+$("#tpl").onchange=e=>{const k=e.target.value;if(!k)return;const old=P;P=structuredClone(TEMPLATES[k].data);save();TAB="overview";render();e.target.value="";toast(`Template loaded. <button id="undo3" style="margin-left:10px;padding:4px 8px">Undo</button>`,5000);setTimeout(()=>{const u=$("#undo3");if(u)u.onclick=()=>{P=old;save();render();};},0);};
 $("#blank").onclick=()=>{const old=P;P=structuredClone(BLANK);save();TAB="needs";render();toast(`New project started. <button id="undo2" style="margin-left:10px;padding:4px 8px">Undo</button>`,5000);setTimeout(()=>{const u=$("#undo2");if(u)u.onclick=()=>{P=old;save();TAB="overview";render();};},0);};
 function toast(html,ms=2600){const e=$("#toast");e.innerHTML=html;e.style.pointerEvents="auto";e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>{e.classList.remove("on");e.style.pointerEvents="none";},ms);}
 render();
