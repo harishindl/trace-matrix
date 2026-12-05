@@ -1,5 +1,7 @@
 # Trace
 
+[![Release](https://img.shields.io/github/v/release/harishindl/trace-matrix)](https://github.com/harishindl/trace-matrix/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 **Live tool: https://harishindl.github.io/trace-matrix/**
 
 A traceability matrix that runs in your browser. Link user needs to requirements, requirements to risks and tests, and see at a glance what is not covered yet.
@@ -24,6 +26,12 @@ No account, no server, no tracking. The project is stored in your browser's loca
 ## Not a validated system
 
 Trace is a working tool for planning and reviews. If you use it for records in a certified QMS, validate it for your intended use as your procedures require.
+
+## Method, changes and citation
+
+- **[METHOD.md](METHOD.md)** explains the data model, the risk scoring, the gap checks and the standards they follow.
+- **[CHANGELOG.md](CHANGELOG.md)** records what changed in each release.
+- To cite this tool, use the **"Cite this repository"** button on GitHub (from [CITATION.cff](CITATION.cff)).
 
 ## Author
 
