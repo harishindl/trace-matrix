@@ -4,6 +4,7 @@ type: software
 title: "Trace: requirements traceability matrix"
 version: 1.0.0
 date-released: 2026-12-05
+doi: 10.5281/zenodo.24858047
 abstract: "Free, open-source requirements traceability matrix that runs in the browser. Links user needs, requirements, risks and tests, scores risks, reports eight coverage and traceability gaps, and exports to Excel. Includes project templates and a hazard library based on ISO 14971 Annex C. For small teams in regulated engineering (medical devices, automotive, machinery)."
 authors:
   - family-names: Thotli

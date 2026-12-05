@@ -1,6 +1,6 @@
 # Trace
 
-[![Release](https://img.shields.io/github/v/release/harishindl/trace-matrix)](https://github.com/harishindl/trace-matrix/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24858047.svg)](https://doi.org/10.5281/zenodo.24858047) [![Release](https://img.shields.io/github/v/release/harishindl/trace-matrix)](https://github.com/harishindl/trace-matrix/releases) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 **Live tool: https://harishindl.github.io/trace-matrix/**
 
@@ -31,7 +31,7 @@ Trace is a working tool for planning and reviews. If you use it for records in a
 
 - **[METHOD.md](METHOD.md)** explains the data model, the risk scoring, the gap checks and the standards they follow.
 - **[CHANGELOG.md](CHANGELOG.md)** records what changed in each release.
-- To cite this tool, use the **"Cite this repository"** button on GitHub (from [CITATION.cff](CITATION.cff)).
+- To cite this tool, use the DOI [10.5281/zenodo.24858047](https://doi.org/10.5281/zenodo.24858047) (always points to the latest version) or the **"Cite this repository"** button on GitHub.
 
 ## Author
 
